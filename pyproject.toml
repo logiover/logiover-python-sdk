@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logiover"
+version = "1.0.0"
+description = "Official Python SDK for Logiover's 73+ real-time REST APIs (EU VIES VAT, OSV SBOM, SEC EDGAR, CISA KEV, Macro, SERP, LLM Markdown) and 329+ Pay-Per-Event Apify cloud web scrapers."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+  {name = "Logiover", email = "support@logiover.com"}
+]
+keywords = [
+  "logiover",
+  "rest-api",
+  "web-scraping",
+  "apify",
+  "rapidapi",
+  "mcp",
+  "eu-vat-vies",
+  "osv-sbom",
+  "sec-edgar",
+  "cisa-kev",
+  "url-to-markdown",
+  "youtube-transcript",
+  "ai-agents",
+  "rag"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[project.urls]
+Homepage = "https://logiover.com"
+Documentation = "https://logiover.com/guides/"
+"REST APIs" = "https://logiover.com/apis/"
+"Web Scrapers" = "https://logiover.com/scrapers/"
+"AI Agents & MCP" = "https://logiover.com/ai-agents/"
+"MCP Server" = "https://github.com/logiover/logiover-mcp-server"
+"RapidAPI Hub" = "https://rapidapi.com/user/logiover"
+"API.market" = "https://api.market/store/logiover"
+
+[tool.setuptools.packages.find]
+where = ["src"]
