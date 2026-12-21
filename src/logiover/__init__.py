@@ -4,14 +4,14 @@ import json
 import os
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = ["RapidApiClient", "ApifyScraperClient"]
 
 
 class RapidApiClient:
-    """Zero-dependency client for Logiover's 73+ edge REST APIs on RapidAPI."""
+    """Zero-dependency client for Logiover's 78+ edge REST APIs on RapidAPI."""
 
     def __init__(self, api_key: Optional[str] = None, timeout: int = 25) -> None:
         self.api_key = api_key or os.environ.get("RAPIDAPI_KEY", "")
@@ -47,15 +47,74 @@ class RapidApiClient:
     def url_to_markdown(self, url: str) -> Any:
         return self.call(
             "web-page-to-clean-llm-markdown-api.p.rapidapi.com",
-            "/convert",
+            "/extract",
             params={"url": url},
         )
 
-    def youtube_transcript(self, video_id_or_url: str) -> Any:
+    def youtube_transcript(self, video_id_or_url: str, lang: str = "en") -> Any:
         return self.call(
             "youtube-transcript-chapters-video-data.p.rapidapi.com",
             "/transcript",
-            params={"video": video_id_or_url},
+            params={"url_or_id": video_id_or_url, "lang": lang},
+        )
+
+    def google_serp(self, query: str, gl: str = "us", limit: int = 10) -> Any:
+        return self.call(
+            "google-serp-ai-overview-real-time-scraper.p.rapidapi.com",
+            "/search",
+            params={"q": query, "gl": gl, "limit": limit},
+        )
+
+    def whois_domain(self, domain: str) -> Any:
+        return self.call(
+            "domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com",
+            "/domain",
+            params={"domain": domain},
+        )
+
+    def domain_expiry_check(self, domain: str) -> Any:
+        return self.call(
+            "domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com",
+            "/expiry-check",
+            params={"domain": domain},
+        )
+
+    def ip_netblock_rdap(self, ip: str) -> Any:
+        return self.call(
+            "domain-whois-rdap-expiry-registrar-ip-netblock-api.p.rapidapi.com",
+            "/ip-network",
+            params={"ip": ip},
+        )
+
+    def email_security_audit(self, domain: str, selectors: Optional[str] = None) -> Any:
+        params: Dict[str, Any] = {"domain": domain}
+        if selectors:
+            params["selectors"] = selectors
+        return self.call(
+            "dmarc-spf-dkim-bimi-email-security-audit-api.p.rapidapi.com",
+            "/audit",
+            params=params,
+        )
+
+    def pubmed_search(self, query: str, open_access_only: bool = False, limit: int = 10) -> Any:
+        return self.call(
+            "pubmed-biomedical-research-abstracts-citations-api.p.rapidapi.com",
+            "/search",
+            params={"q": query, "open_access_only": str(open_access_only).lower(), "limit": limit},
+        )
+
+    def peeringdb_asn(self, asn: Union[int, str]) -> Any:
+        return self.call(
+            "global-data-centers-ixp-peering-carrier-asn-api.p.rapidapi.com",
+            "/asn",
+            params={"asn": str(asn)},
+        )
+
+    def us_census_fips_geocode(self, address: str) -> Any:
+        return self.call(
+            "us-census-street-geocoder-fips-tracts-counties-api.p.rapidapi.com",
+            "/geocode",
+            params={"address": address},
         )
 
     def eu_vat_verify(self, vat_number: str) -> Any:
