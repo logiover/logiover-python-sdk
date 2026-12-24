@@ -6,12 +6,12 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Union
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 __all__ = ["RapidApiClient", "ApifyScraperClient"]
 
 
 class RapidApiClient:
-    """Zero-dependency client for Logiover's 78+ edge REST APIs on RapidAPI."""
+    """Zero-dependency client for Logiover's 83+ edge REST APIs on RapidAPI."""
 
     def __init__(self, api_key: Optional[str] = None, timeout: int = 25) -> None:
         self.api_key = api_key or os.environ.get("RAPIDAPI_KEY", "")
@@ -144,6 +144,41 @@ class RapidApiClient:
             "company-domain-to-email-socials-finder.p.rapidapi.com",
             "/enrich",
             params={"domain": domain},
+        )
+
+
+    def nyfed_rates_latest(self) -> Any:
+        return self.call(
+            "federal-reserve-sofr-effr-balance-sheet-rates-api.p.rapidapi.com",
+            "/latest",
+        )
+
+    def fema_zip_housing_damage(self, zip_code: str, limit: int = 10) -> Any:
+        return self.call(
+            "us-fema-disasters-property-damage-flood-aid-api.p.rapidapi.com",
+            "/housing-assistance",
+            params={"zip_code": zip_code, "limit": limit},
+        )
+
+    def france_company_siren(self, siren_or_siret: str) -> Any:
+        return self.call(
+            "france-company-registry-siren-siret-directors-kyb-api.p.rapidapi.com",
+            "/company",
+            params={"id": siren_or_siret},
+        )
+
+    def norway_company_brreg(self, org_number: str) -> Any:
+        return self.call(
+            "norway-company-registry-org-number-ceo-board-kyb-api.p.rapidapi.com",
+            "/company",
+            params={"org_number": org_number},
+        )
+
+    def uk_house_prices_region(self, region: str = "manchester") -> Any:
+        return self.call(
+            "uk-land-registry-house-price-index-valuations-api.p.rapidapi.com",
+            "/region-latest",
+            params={"region": region},
         )
 
 

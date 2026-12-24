@@ -1,11 +1,11 @@
-# logiover — Official Python SDK for 78+ Edge REST APIs & 329+ Cloud Web Scrapers (`v1.1.0`)
+# logiover — Official Python SDK for 83+ Edge REST APIs & 329+ Cloud Web Scrapers (`v1.2.0`)
 
-Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 78+ real-time JSON REST APIs](https://logiover.com/apis/)** across [RapidAPI](https://rapidapi.com/user/logiover) and [API.market (69+ Approved)](https://api.market/store/logiover), plus **[329+ Pay-Per-Event bulk web scrapers & Standby Server APIs](https://logiover.com/scrapers/)** on [Apify Store](https://apify.com/logiover).
+Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 83+ real-time JSON REST APIs](https://logiover.com/apis/)** across [RapidAPI](https://rapidapi.com/user/logiover) and [API.market (71+ Approved)](https://api.market/store/logiover), plus **[329+ Pay-Per-Event bulk web scrapers & Standby Server APIs](https://logiover.com/scrapers/)** on [Apify Store](https://apify.com/logiover).
 
-- **Full REST API & OpenAPI 3.1 Reference (78 APIs):** https://logiover.com/apis/
+- **Full REST API & OpenAPI 3.1 Reference (83 APIs):** https://logiover.com/apis/
 - **329+ Cloud Web Scrapers Directory:** https://logiover.com/scrapers/
 - **430+ Developer Guides & Competitor-Alternative Blueprints:** https://logiover.com/guides/
-- **65-Tool MCP Server for Claude, Cursor & Windsurf (`v1.9.0`):** https://github.com/logiover/logiover-mcp-server
+- **70-Tool MCP Server for Claude, Cursor & Windsurf (`v1.10.0`):** https://github.com/logiover/logiover-mcp-server
 - **LLM / Autonomous Agent Discovery (`llms.txt`):** https://logiover.com/llms.txt
 
 ## Installation
@@ -14,7 +14,15 @@ Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 78
 pip install --upgrade logiover
 ```
 
-## What's New in `v1.1.0`
+## What's New in `v1.2.0`
+
+- **Federal Reserve SOFR, EFFR & SOMA Balance Sheet Rates:** `api.nyfed_rates_latest()`
+- **US FEMA Disasters & ZIP Flood/Hurricane Property Damage:** `api.fema_zip_housing_damage("33908")`
+- **France Company Registry (15M+ SIREN/SIRET, VAT & Directors):** `api.france_company_siren("775670417")`
+- **Norway BRREG Company Registry (Org Number, CEO & Board):** `api.norway_company_brreg("923609016")`
+- **UK HM Land Registry House Price Index (UKHPI Valuations):** `api.uk_house_prices_region("manchester")`
+
+### Also Included Since `v1.1.0`
 
 - **Domain WHOIS, RDAP Expiry & IP Netblock Intel:** `api.whois_domain("cloudflare.com")`, `api.domain_expiry_check("cloudflare.com")`, `api.ip_netblock_rdap("1.1.1.1")`
 - **DMARC, SPF (10-Lookup), DKIM & BIMI Email Security Audit:** `api.email_security_audit("stripe.com")`
