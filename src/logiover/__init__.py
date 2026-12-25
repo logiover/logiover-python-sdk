@@ -6,12 +6,12 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Union
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __all__ = ["RapidApiClient", "ApifyScraperClient"]
 
 
 class RapidApiClient:
-    """Zero-dependency client for Logiover's 83+ edge REST APIs on RapidAPI."""
+    """Zero-dependency client for Logiover's 88+ edge REST APIs on RapidAPI."""
 
     def __init__(self, api_key: Optional[str] = None, timeout: int = 25) -> None:
         self.api_key = api_key or os.environ.get("RAPIDAPI_KEY", "")
@@ -179,6 +179,41 @@ class RapidApiClient:
             "uk-land-registry-house-price-index-valuations-api.p.rapidapi.com",
             "/region-latest",
             params={"region": region},
+        )
+
+
+    def boc_rates_latest(self) -> Any:
+        return self.call(
+            "bank-of-canada-corra-policy-rate-cad-fx-cpi-api.p.rapidapi.com",
+            "/latest",
+        )
+
+    def ecb_estr_latest(self, days: int = 10) -> Any:
+        return self.call(
+            "ecb-euro-short-term-rate-estr-yield-curve-euribor-api.p.rapidapi.com",
+            "/estr",
+            params={"days": days},
+        )
+
+    def solar_pv_estimate(self, lat: float, lng: float, capacity_kwp: float = 6.5) -> Any:
+        return self.call(
+            "solar-pv-output-rooftop-irradiance-elevation-api.p.rapidapi.com",
+            "/pv-estimate",
+            params={"lat": lat, "lng": lng, "capacity_kwp": capacity_kwp},
+        )
+
+    def finland_company_prh(self, business_id: str) -> Any:
+        return self.call(
+            "finland-company-registry-y-tunnus-eu-vat-tax-kyb-api.p.rapidapi.com",
+            "/company",
+            params={"business_id": business_id},
+        )
+
+    def czech_company_ares(self, ico: str) -> Any:
+        return self.call(
+            "czech-company-registry-ares-ico-vat-board-kyb-api.p.rapidapi.com",
+            "/company",
+            params={"ico": ico},
         )
 
 
