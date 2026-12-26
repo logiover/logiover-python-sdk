@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Union
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 __all__ = ["RapidApiClient", "ApifyScraperClient"]
 
 
@@ -195,11 +195,26 @@ class RapidApiClient:
             params={"days": days},
         )
 
-    def solar_pv_estimate(self, lat: float, lng: float, capacity_kwp: float = 6.5) -> Any:
+    def solar_pv_estimate(
+        self,
+        lat: float,
+        lng: float,
+        capacity_kwp: float = 6.5,
+        tilt: Optional[float] = None,
+        azimuth: float = 180.0,
+    ) -> Any:
+        params: Dict[str, Any] = {
+            "lat": lat,
+            "lng": lng,
+            "capacity_kwp": capacity_kwp,
+            "azimuth": azimuth,
+        }
+        if tilt is not None:
+            params["tilt"] = tilt
         return self.call(
             "solar-pv-output-rooftop-irradiance-elevation-api.p.rapidapi.com",
             "/pv-estimate",
-            params={"lat": lat, "lng": lng, "capacity_kwp": capacity_kwp},
+            params=params,
         )
 
     def finland_company_prh(self, business_id: str) -> Any:
