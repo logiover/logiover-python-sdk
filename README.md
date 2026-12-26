@@ -1,10 +1,12 @@
 # logiover — Official Python SDK for 88+ Edge REST APIs & 329+ Cloud Web Scrapers (`v1.3.0`)
 
-Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 88+ real-time JSON REST APIs](https://logiover.com/apis/)** across [RapidAPI](https://rapidapi.com/user/logiover) and [API.market (77+ Approved)](https://api.market/store/logiover), plus **[329+ Pay-Per-Event bulk web scrapers & Standby Server APIs](https://logiover.com/scrapers/)** on [Apify Store](https://apify.com/logiover).
+Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 88+ real-time JSON REST APIs](https://logiover.com/apis/)** across [RapidAPI](https://rapidapi.com/user/logiover) and [API.market (79+ Approved)](https://api.market/store/logiover), plus **[329+ Pay-Per-Event bulk web scrapers & Standby Server APIs](https://logiover.com/scrapers/)** on [Apify Store](https://apify.com/logiover).
 
 - **Full REST API & OpenAPI 3.1 Reference (88 APIs):** https://logiover.com/apis/
+- **8 Free Browser Developer Tools (IBAN, EU VAT, AI Robots.txt, cURL, JSON-to-CSV, MCP Builder):** https://logiover.com/tools/
+- **API & Web Scraper Benchmarks (Firecrawl, SerpAPI, Bright Data, OpenCorporates, PVWatts):** https://logiover.com/alternatives/
 - **329+ Cloud Web Scrapers Directory:** https://logiover.com/scrapers/
-- **430+ Developer Guides & Competitor-Alternative Blueprints:** https://logiover.com/guides/
+- **485+ Developer Guides & Competitor-Alternative Blueprints:** https://logiover.com/guides/
 - **75-Tool MCP Server for Claude, Cursor & Windsurf (`v1.11.0`):** https://github.com/logiover/logiover-mcp-server
 - **LLM / Autonomous Agent Discovery (`llms.txt`):** https://logiover.com/llms.txt
 
