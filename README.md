@@ -1,13 +1,15 @@
-# logiover — Official Python SDK for 88+ Edge REST APIs & 329+ Cloud Web Scrapers (`v1.3.0`)
+# logiover — Official Python SDK for 88+ Edge REST APIs & 329+ Cloud Web Scrapers (`v1.3.1`)
 
 Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 88+ real-time JSON REST APIs](https://logiover.com/apis/)** across [RapidAPI](https://rapidapi.com/user/logiover) and [API.market (79+ Approved)](https://api.market/store/logiover), plus **[329+ Pay-Per-Event bulk web scrapers & Standby Server APIs](https://logiover.com/scrapers/)** on [Apify Store](https://apify.com/logiover).
 
 - **Full REST API & OpenAPI 3.1 Reference (88 APIs):** https://logiover.com/apis/
+- **6 Industry Architecture Blueprints (AI/RAG, European KYB, Central Banks, E-Commerce, B2B Leads, PropTech/Solar):** https://logiover.com/use-cases/
+- **88 Ready-to-Import n8n AI Agent & Data Workflows (MIT):** https://github.com/logiover/n8n-ai-agent-data-workflows
 - **8 Free Browser Developer Tools (IBAN, EU VAT, AI Robots.txt, cURL, JSON-to-CSV, MCP Builder):** https://logiover.com/tools/
 - **API & Web Scraper Benchmarks (Firecrawl, SerpAPI, Bright Data, OpenCorporates, PVWatts):** https://logiover.com/alternatives/
 - **329+ Cloud Web Scrapers Directory:** https://logiover.com/scrapers/
 - **485+ Developer Guides & Competitor-Alternative Blueprints:** https://logiover.com/guides/
-- **75-Tool MCP Server for Claude, Cursor & Windsurf (`v1.11.0`):** https://github.com/logiover/logiover-mcp-server
+- **75-Tool MCP Server for Claude, Cursor & Windsurf (`v1.11.0`):** https://github.com/logiover/logiover-mcp-server ([Glama Listing](https://glama.ai/mcp/servers/logiover/logiover-mcp-server))
 - **LLM / Autonomous Agent Discovery (`llms.txt`):** https://logiover.com/llms.txt
 
 ## Installation
@@ -16,7 +18,12 @@ Zero-dependency Python client (`urllib` stdlib) for integrating **[Logiover's 88
 pip install --upgrade logiover
 ```
 
-## What's New in `v1.3.0`
+## What's New in `v1.3.1`
+
+- **Solar PV Compass Azimuth & Custom Tilt:** `api.solar_pv_estimate(34.05, -118.24, capacity_kwp=6.5, tilt=30, azimuth=180)` (180° = South, 0° = North — Hay-Davies 48-step POA irradiance)
+- **6 Industry Solution Blueprints & 88 Ready-to-Import n8n Workflows:** Linked directly in package metadata for AI/RAG, European KYB, Central Banks, E-Commerce, B2B Lead Enrichment, and PropTech/Solar teams.
+
+### Included Since `v1.3.0`
 
 - **Bank of Canada CORRA, Policy Rate, CAD FX & Core CPI:** `api.boc_rates_latest()`
 - **ECB Euro Short-Term Rate (€STR), AAA Euro Yield Curve & Euribor:** `api.ecb_estr_latest(days=10)`
